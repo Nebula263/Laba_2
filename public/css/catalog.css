@@ -1,0 +1,57 @@
+@import url("./index.css");
+
+/* Панель фильтров и кнопки каталога */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.filter-btn--active {
+  background: #111827;
+  color: #f9fafb;
+  border-color: #111827;
+}
+
+/* Сетка товаров и карточки */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.product-card__price {
+  font-weight: 600;
+  color: #111827;
+}
+
+.product-card__btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.product-card p {
+  margin: 0;
+}
+
+.product-card p:first-of-type {
+  flex-grow: 1; /* описание растягивается, цена и кнопка прижаты вниз */
+}

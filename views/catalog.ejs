@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+  <main class="section">
+    <div class="container">
+      <h1>Каталог оборудования</h1>
+      <p class="section__subtitle">Выберите категорию, чтобы отфильтровать товары.</p>
+
+      <div class="filters">
+        <button type="button" class="btn btn--outline filter-btn filter-btn--active" data-filter="all">Все</button>
+        <button type="button" class="btn btn--outline filter-btn" data-filter="headunit">Магнитолы</button>
+        <button type="button" class="btn btn--outline filter-btn" data-filter="speaker">Акустика</button>
+        <button type="button" class="btn btn--outline filter-btn" data-filter="amp">Усилители</button>
+      </div>
+
+      <div class="products" id="products">
+        <% products.forEach(function (p) { %>
+        <article class="product-card" data-category="<%= p.category %>">
+          <h2><%= p.name %></h2>
+          <p><%= p.description %></p>
+          <p class="product-card__price"><%= p.price_rub.toLocaleString('ru-RU') %> ₽</p>
+          <button type="button" class="btn btn--primary product-card__btn">Добавить к заявке</button>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>
+<%- include('partials/close', { js: 'catalog.js' }) %>

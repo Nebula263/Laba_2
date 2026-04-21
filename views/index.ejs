@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+
+  <main>
+    <section class="hero">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <h1>Наш магазин — Ваш Автозвук!</h1>
+        <p>Погрузитесь в мир кристально чистого звука: премиальные аудиосистемы для вашего автомобиля, которые превратят каждую поездку в музыкальное путешествие.</p>
+        <button type="button" class="btn btn--primary" id="consultBtn">Записаться на консультацию</button>
+      </div>
+    </section>
+
+    <% if (consultationOk) { %>
+    <div class="container" style="margin-top:1rem;">
+      <p class="form__message form__message--success">Заявка принята. Мы свяжемся с вами в ближайшее время.</p>
+    </div>
+    <% } %>
+    <% if (consultationError) { %>
+    <div class="container" style="margin-top:1rem;">
+      <p class="form__message form__message--error">Укажите имя и телефон.</p>
+    </div>
+    <% } %>
+
+    <section class="section">
+      <div class="container">
+        <h2>Почему выбирают нас</h2>
+        <div class="features">
+          <div class="feature-card">
+            <h3>Профессиональная установка</h3>
+            <p>Опытные мастера с сертификацией по установке акустических систем любой сложности.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Гарантия качества</h3>
+            <p>Официальные поставки оборудования и расширенная гарантия на выполненные работы.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Индивидуальный подход</h3>
+            <p>Подбор решений под ваш автомобиль и музыкальные предпочтения.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="consultModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button type="button" class="modal__close" data-close-modal>&times;</button>
+      <h2>Запись на консультацию</h2>
+      <form id="consultForm" class="form" method="post" action="/consultations">
+        <div class="form__field">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" maxlength="255" required>
+        </div>
+        <div class="form__field">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" maxlength="64" required>
+        </div>
+        <div class="form__field">
+          <label for="car">Марка автомобиля</label>
+          <input type="text" id="car" name="car" maxlength="255">
+        </div>
+        <button type="submit" class="btn btn--primary">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+<%- include('partials/footer') %>
+<%- include('partials/close', { js: 'index.js' }) %>

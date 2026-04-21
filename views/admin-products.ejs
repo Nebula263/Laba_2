@@ -1,0 +1,75 @@
+<%- include('partials/header') %>
+
+  <main class="section">
+    <div class="container">
+      <h1>CRUD товаров</h1>
+
+      <% if (ok) { %>
+      <p class="form__message form__message--success">Операция выполнена: <%= ok %></p>
+      <% } %>
+      <% if (err) { %>
+      <p class="form__message form__message--error">Ошибка в данных: <%= err %></p>
+      <% } %>
+
+      <h2>Создать товар</h2>
+      <form class="form" method="post" action="/crud" style="margin-bottom: 20px;">
+        <div class="form__field">
+          <label>Название</label>
+          <input type="text" name="name" maxlength="255" required>
+        </div>
+        <div class="form__field">
+          <label>Описание</label>
+          <textarea name="description" rows="3" maxlength="1000" required></textarea>
+        </div>
+        <div class="form__field">
+          <label>Цена (руб)</label>
+          <input type="number" min="0" name="price_rub" required>
+        </div>
+        <div class="form__field">
+          <label>Категория</label>
+          <select name="category_id" required>
+            <% categories.forEach(function (c) { %>
+            <option value="<%= c.id %>"><%= c.title %></option>
+            <% }) %>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary">Создать</button>
+      </form>
+
+      <h2>Список товаров</h2>
+      <% products.forEach(function (p) { %>
+      <form class="form" method="post" action="/crud/<%= p.id %>/update" style="margin-bottom: 16px;">
+        <div class="form__field">
+          <label>ID: <%= p.id %></label>
+        </div>
+        <div class="form__field">
+          <label>Название</label>
+          <input type="text" name="name" value="<%= p.name %>" maxlength="255" required>
+        </div>
+        <div class="form__field">
+          <label>Описание</label>
+          <textarea name="description" rows="3" maxlength="1000" required><%= p.description %></textarea>
+        </div>
+        <div class="form__field">
+          <label>Цена (руб)</label>
+          <input type="number" min="0" name="price_rub" value="<%= p.price_rub %>" required>
+        </div>
+        <div class="form__field">
+          <label>Категория</label>
+          <select name="category_id" required>
+            <% categories.forEach(function (c) { %>
+            <option value="<%= c.id %>" <%= c.id === p.category_id ? "selected" : "" %>><%= c.title %></option>
+            <% }) %>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary">Сохранить</button>
+      </form>
+      <form method="post" action="/crud/<%= p.id %>/delete" style="margin-bottom: 24px;">
+        <button type="submit" class="btn btn--outline">Удалить</button>
+      </form>
+      <% }) %>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>
+<%- include('partials/close') %>

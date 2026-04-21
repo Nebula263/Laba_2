@@ -1,0 +1,23 @@
+@import url("./index.css");
+
+/* Карточка формы обратной связи */
+.form {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.form input,
+.form textarea {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font: inherit;
+  resize: vertical;
+}
+
+.form__message {
+  font-size: 13px;
+  min-height: 18px;
+}

@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+  <main class="section">
+    <div class="container">
+      <h1>Свяжитесь с нами</h1>
+      <p class="section__subtitle">Оставьте сообщение — мы ответим и подберём решение для вашего автомобиля.</p>
+
+      <% if (messageOk) { %>
+      <p class="form__message form__message--success">Сообщение сохранено. Мы ответим на указанную почту.</p>
+      <% } %>
+      <% if (messageError) { %>
+      <p class="form__message form__message--error">Заполните все поля формы.</p>
+      <% } %>
+
+      <div class="grid-2">
+        <div>
+          <form id="contactForm" class="form" method="post" action="/contacts">
+            <div class="form__field">
+              <label for="name">Имя</label>
+              <input type="text" id="name" name="name" maxlength="255" required>
+            </div>
+            <div class="form__field">
+              <label for="email">Электронная почта</label>
+              <input type="email" id="email" name="email" maxlength="255" required>
+            </div>
+            <div class="form__field">
+              <label for="message">Сообщение</label>
+              <textarea id="message" name="message" rows="4" maxlength="2000" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">Отправить</button>
+          </form>
+        </div>
+        <div>
+          <h2>Контакты</h2>
+          <p><strong>Адрес:</strong> г. Нижний Новгород, ул. Горького, д. 12</p>
+          <p><strong>Телефон:</strong> +7 (900) 000-00-00</p>
+          <p><strong>Время работы:</strong> Пн–Сб, 10:00–20:00</p>
+          <h3>Как нас найти</h3>
+          <p>Мы находимся в 5 минутах ходьбы от станции метро «Горьковская». На территории есть удобная парковка для клиентов.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>
+<%- include('partials/close') %>

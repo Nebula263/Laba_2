@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/<%= css %>">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">Mus<span>ic</span>Car</a>
+      <nav class="nav">
+        <a href="/" class="nav__link<%= active === 'home' ? ' nav__link--active' : '' %>">Главная</a>
+        <a href="/catalog" class="nav__link<%= active === 'catalog' ? ' nav__link--active' : '' %>">Каталог</a>
+        <a href="/about" class="nav__link<%= active === 'about' ? ' nav__link--active' : '' %>">О компании</a>
+        <a href="/contacts" class="nav__link<%= active === 'contacts' ? ' nav__link--active' : '' %>">Связаться</a>
+      </nav>
+    </div>
+  </header>
